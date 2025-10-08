@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    GRAPHIX STUDIO — Elegant Portfolio (single-file)
+    Owner: Jayesh Panwar · thegraphixstudio.co@gmail.com · +91 93990 89600
+    Theme: Soft beige paper, deep black, refined serif + modern sans
+  -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0f0f0f"/>
+  <meta name="description" content="Graphix Studio — social media & creative agency for e-commerce and lifestyle brands. Strategy, design, video, and web that convert."/>
+  <title>Graphix Studio — Elegant Creative & Social Agency</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Playfair Display", "ui-serif", "Georgia", "serif"],
+            body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          colors: {
+            paper: "#F4EFE7",
+            paperDeep: "#ECE4D8",
+            ink: "#111111",
+            stone: "#5E5E5E",
+            cream: "#FFFDF8",
+            coal: "#0F0F0F"
+          },
+          boxShadow: {
+            soft: "0 15px 35px rgba(0,0,0,.10)",
+            deep: "0 30px 80px rgba(0,0,0,.18)"
+          },
+          backgroundImage: {
+            paperTexture: "url('https://images.unsplash.com/photo-1543966888-7c1dc482a810?q=80&w=1800&auto=format&fit=crop')",
+            grain: "radial-gradient(60% 60% at 10% 10%, rgba(0,0,0,.05), rgba(0,0,0,0) 60%), radial-gradient(60% 60% at 90% 10%, rgba(0,0,0,.05), rgba(0,0,0,0) 60%)"
+          },
+          keyframes: {
+            fadeUp: {"0%":{opacity:0,transform:"translateY(16px)"},"100%":{opacity:1,transform:"translateY(0)"}},
+            floaty: {"0%,100%":{transform:"translateY(0)"},"50%":{transform:"translateY(-6px)"}},
+            shimmer: {"0%":{backgroundPosition:"200% 0"},"100%":{backgroundPosition:"-200% 0"}},
+            marquee: {"0%":{transform:"translateX(0)"},"100%":{transform:"translateX(-50%)"}}
+          },
+          animation: {
+            fadeUp: "fadeUp .7s ease forwards",
+            floaty: "floaty 6s ease-in-out infinite",
+            shimmer: "shimmer 2.4s linear infinite",
+            marquee: "marquee 18s linear infinite"
+          },
+          borderRadius: { card: "1.25rem" }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Helpers -->
+  <style>
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1;transform:translateY(0)}
+    .btn-shimmer{background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));background-size:200% 100%}
+    .masonry>*{break-inside:avoid}
+    .underline-soft{box-shadow: inset 0 -0.55em 0 0 rgba(0,0,0,.06)}
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-body antialiased selection:bg-ink selection:text-cream">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-paper/85 backdrop-blur border-b border-black/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-20 flex items-center gap-4">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3" aria-label="Graphix Studio Home">
+          <img src="companylogo.jpg" alt="Graphix Studio" class="h-12 w-12 rounded-md object-cover border border-black/10 bg-cream"/>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl leading-none">graphix</p>
+            <p class="text-[11px] uppercase tracking-[.22em] text-stone">studio</p>
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-7 text-sm ml-auto">
+          <a href="#about" class="hover:opacity-80">About</a>
+          <a href="#services" class="hover:opacity-80">Services</a>
+          <a href="#work" class="hover:opacity-80">Work</a>
+          <a href="#cases" class="hover:opacity-80">Case Studies</a>
+          <a href="#pricing" class="hover:opacity-80">Pricing</a>
+          <a href="#contact" class="hover:opacity-80">Contact</a>
+        </nav>
+
+        <!-- CTA -->
+        <a href="#contact" class="hidden md:inline-flex relative items-center gap-2 rounded-full bg-ink text-cream px-5 py-3 shadow-soft hover:shadow-deep transition">
+          Book a Call
+          <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+        </a>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="ml-auto md:hidden p-2 rounded-full border border-black/10 hover:bg-cream" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-black/10 bg-paper/95">
+      <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 gap-3 text-sm">
+        <a href="#about" class="py-2">About</a>
+        <a href="#services" class="py-2">Services</a>
+        <a href="#work" class="py-2">Work</a>
+        <a href="#cases" class="py-2">Case Studies</a>
+        <a href="#pricing" class="py-2">Pricing</a>
+        <a href="#contact" class="py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+<!-- HERO (new background image) -->
+<section class="relative overflow-hidden bg-cover bg-center"
+         style="background-image:url('bg.jpg');">
+  <div class="absolute inset-0 bg-grain opacity-[.25]"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Copy -->
+      <div class="lg:col-span-6 reveal">
+        <h1 class="font-display text-4xl sm:text-6xl leading-tight">
+          We turn <span class="underline-soft">brand stories</span> into <em>results</em>.
+        </h1>
+        <p class="mt-4 text-stone max-w-xl">
+          Graphix Studio helps e-commerce & lifestyle brands grow with strategic social, refined design, and high-performing websites.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#work" class="relative inline-flex items-center gap-2 rounded-full bg-ink text-cream px-7 py-3 shadow-soft hover:shadow-deep transition">
+            View Portfolio
+            <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+          </a>
+          <a href="#services" class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-cream px-7 py-3 hover:bg-white">
+            Explore Services
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-10 grid grid-cols-3 max-w-lg text-center">
+          <div><p class="font-display text-3xl">80+</p><p class="text-xs text-stone">Brand projects</p></div>
+          <div><p class="font-display text-3xl">21%</p><p class="text-xs text-stone">Avg. CVR lift</p></div>
+          <div><p class="font-display text-3xl">24h</p><p class="text-xs text-stone">Initial response</p></div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="lg:col-span-6 reveal">
+        <div class="rounded-3xl overflow-hidden shadow-deep">
+          <img src="laptop.jpg" alt="Creative flatlay" class="w-full aspect-[4/3] object-cover"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- marquee -->
+    <div class="relative border-t border-black/10 bg-cream">
+      <div class="whitespace-nowrap overflow-x-hidden">
+        <div class="inline-flex animate-marquee gap-10 py-3 px-6 text-sm">
+          <span>Logo & Identity</span><span>•</span>
+          <span>Content Strategy</span><span>•</span>
+          <span>Social Media Calendars</span><span>•</span>
+          <span>UGC & Reels Editing</span><span>•</span>
+          <span>Landing Pages</span><span>•</span>
+          <span>Brand Kits</span><span>•</span>
+          <span>Web Design</span><span>•</span>
+          <span>Motion & Thumbnails</span><span>•</span>
+          <span>Packaging Concepts</span>
+          <!-- duplicated for seamless loop -->
+          <span>•</span><span>Logo & Identity</span><span>•</span>
+          <span>Content Strategy</span><span>•</span>
+          <span>Social Media Calendars</span><span>•</span>
+          <span>UGC & Reels Editing</span><span>•</span>
+          <span>Landing Pages</span><span>•</span>
+          <span>Brand Kits</span><span>•</span>
+          <span>Web Design</span><span>•</span>
+          <span>Motion & Thumbnails</span><span>•</span>
+          <span>Packaging Concepts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <h2 class="font-display text-3xl">Built for ambitious founders</h2>
+          <p class="mt-3 text-stone">
+            We’re a results-driven social media and creative agency helping small to mid-size brands scale their online presence.
+            From brand identity and visual systems to full-funnel campaigns and websites, we create assets that move metrics.
+          </p>
+          <ul class="mt-6 grid grid-cols-2 gap-4 text-sm">
+            <li class="rounded-xl border border-black/10 bg-cream p-4">Strategy first</li>
+            <li class="rounded-xl border border-black/10 bg-cream p-4">Conversion-minded design</li>
+            <li class="rounded-xl border border-black/10 bg-cream p-4">Production ready files</li>
+            <li class="rounded-xl border border-black/10 bg-cream p-4">Clear handover</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <div class="rounded-3xl overflow-hidden shadow-soft">
+            <img src="laptop.jpg" alt="Team at work" class="w-full aspect-[4/3] object-cover"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl">Services</h2>
+        <p class="mt-3 text-stone">End-to-end creative and digital execution for e-commerce & lifestyle.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal group rounded-card border border-black/10 bg-cream p-6 shadow-soft hover:shadow-deep transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl">Logo & Identity</h3>
+            <span class="p-2 rounded-full bg-white border border-black/10 group-hover:animate-floaty">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+            </span>
+          </div>
+          <p class="mt-3 text-sm text-stone">Logos, type, color, brand guides.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>• Strategy & voice</li>
+            <li>• Visual systems</li>
+            <li>• Packaging basics</li>
+          </ul>
+        </div>
+
+        <div class="reveal group rounded-card border border-black/10 bg-cream p-6 shadow-soft hover:shadow-deep transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl">Social Media</h3>
+            <span class="p-2 rounded-full bg-white border border-black/10 group-hover:animate-floaty">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4z"/><path d="m22 4-10 7L2 4"/></svg>
+            </span>
+          </div>
+          <p class="mt-3 text-sm text-stone">Calendars, content, growth & ads creatives.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>• Reels & carousels</li>
+            <li>• Community & tone</li>
+            <li>• Performance hooks</li>
+          </ul>
+        </div>
+
+        <div class="reveal group rounded-card border border-black/10 bg-cream p-6 shadow-soft hover:shadow-deep transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl">Web & Landing</h3>
+            <span class="p-2 rounded-full bg-white border border-black/10 group-hover:animate-floaty">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v12H4z"/><path d="M4 20h16"/></svg>
+            </span>
+          </div>
+          <p class="mt-3 text-sm text-stone">Responsive, fast, conversion-focused pages.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>• Tailwind/Shopify/Next</li>
+            <li>• CRO fundamentals</li>
+            <li>• Analytics & SEO basics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO – Masonry -->
+  <section id="work" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl">Selected Work</h2>
+        <p class="mt-3 text-stone">Identity, social, and web that move the needle.</p>
+      </div>
+
+      <div class="mt-10 columns-1 md:columns-2 lg:columns-3 gap-6 masonry">
+        <!-- each card -->
+        <article class="reveal mb-6 break-inside-avoid rounded-card overflow-hidden border border-black/10 bg-cream shadow-soft hover:shadow-deep transition">
+          <img src="content.png" alt="Social grid" class="w-full object-cover"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg">Urban Attic — Social System</h3>
+            <p class="text-sm text-stone mt-1">Calendar, content kits & reel templates.</p>
+          </div>
+        </article>
+
+        <article class="reveal mb-6 break-inside-avoid rounded-card overflow-hidden border border-black/10 bg-cream shadow-soft hover:shadow-deep transition">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1400&auto=format&fit=crop" alt="Brand identity" class="w-full object-cover"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg">Everleaf Naturals — Brand</h3>
+            <p class="text-sm text-stone mt-1">Logo, palette & packaging basics.</p>
+          </div>
+        </article>
+
+        <article class="reveal mb-6 break-inside-avoid rounded-card overflow-hidden border border-black/10 bg-cream shadow-soft hover:shadow-deep transition">
+          <img src="https://images.unsplash.com/photo-1525182008055-f88b95ff7980?q=80&w=1400&auto=format&fit=crop" alt="Landing page" class="w-full object-cover"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg">Beacon Fit — Landing Revamp</h3>
+            <p class="text-sm text-stone mt-1">+21% leads after CRO pass.</p>
+          </div>
+        </article>
+
+        <article class="reveal mb-6 break-inside-avoid rounded-card overflow-hidden border border-black/10 bg-cream shadow-soft hover:shadow-deep transition">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1400&auto=format&fit=crop" alt="Packaging" class="w-full object-cover"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg">Cafe Mono — Packaging</h3>
+            <p class="text-sm text-stone mt-1">Minimal mono series for retail.</p>
+          </div>
+        </article>
+
+        <article class="reveal mb-6 break-inside-avoid rounded-card overflow-hidden border border-black/10 bg-cream shadow-soft hover:shadow-deep transition">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1400&auto=format&fit=crop" alt="Video editing" class="w-full object-cover"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg">Zephyr Store — UGC Edits</h3>
+            <p class="text-sm text-stone mt-1">Reels + thumbnails kit.</p>
+          </div>
+        </article>
+
+        <article class="reveal mb-6 break-inside-avoid rounded-card overflow-hidden border border-black/10 bg-cream shadow-soft hover:shadow-deep transition">
+          <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1400&auto=format&fit=crop" alt="Web mock" class="w-full object-cover"/>
+          <div class="p-5">
+            <h3 class="font-display text-lg">Orielle Beauty — Website</h3>
+            <p class="text-sm text-stone mt-1">Theme styling & assets.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="cases" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl">Case Studies</h2>
+        <p class="mt-3 text-stone">From strategy to execution → measurable outcomes.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="reveal rounded-card overflow-hidden border border-black/10 bg-cream shadow-soft hover:shadow-deep transition">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1600&auto=format&fit=crop" alt="Case 1" class="w-full aspect-[16/9] object-cover"/>
+          <div class="p-6">
+            <h3 class="font-display text-2xl">Everleaf Naturals — Launch</h3>
+            <p class="mt-2 text-stone text-sm">Identity + packaging + 30-day content plan.</p>
+            <div class="mt-4 grid grid-cols-3 gap-3 text-center text-sm">
+              <div class="rounded-xl border border-black/10 p-3"><p class="font-semibold">+38%</p><p class="text-stone">IG Reach</p></div>
+              <div class="rounded-xl border border-black/10 p-3"><p class="font-semibold">+21%</p><p class="text-stone">Adds to cart</p></div>
+              <div class="rounded-xl border border-black/10 p-3"><p class="font-semibold">4.8★</p><p class="text-stone">CSAT</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal rounded-card overflow-hidden border border-black/10 bg-cream shadow-soft hover:shadow-deep transition">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1600&auto=format&fit=crop" alt="Case 2" class="w-full aspect-[16/9] object-cover"/>
+          <div class="p-6">
+            <h3 class="font-display text-2xl">Beacon Fit — Funnel</h3>
+            <p class="mt-2 text-stone text-sm">UGC + landing revamp + email welcome → 21% more leads.</p>
+            <div class="mt-4 grid grid-cols-3 gap-3 text-center text-sm">
+              <div class="rounded-xl border border-black/10 p-3"><p class="font-semibold">-23%</p><p class="text-stone">CPL</p></div>
+              <div class="rounded-xl border border-black/10 p-3"><p class="font-semibold">+19%</p><p class="text-stone">CVR</p></div>
+              <div class="rounded-xl border border-black/10 p-3"><p class="font-semibold">+32%</p><p class="text-stone">Time on page</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl">Simple Pricing</h2>
+        <p class="mt-3 text-stone">Pick a plan — custom scopes available.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal rounded-card border border-black/10 bg-cream p-6 shadow-soft hover:shadow-deep transition">
+          <h3 class="font-display text-xl">Starter</h3>
+          <p class="text-stone text-sm mt-1">For new brands</p>
+          <p class="mt-4 text-3xl font-semibold">₹12k<span class="text-base font-normal">/mo</span></p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>• 12 posts + 4 reels</li>
+            <li>• Basic identity kit</li>
+            <li>• Monthly report</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-flex rounded-full bg-ink text-cream px-5 py-3">Get started</a>
+        </div>
+        <div class="reveal rounded-card border border-black/10 bg-white p-6 shadow-deep">
+          <h3 class="font-display text-xl">Growth</h3>
+          <p class="text-stone text-sm mt-1">For scaling stores</p>
+          <p class="mt-4 text-3xl font-semibold">₹25k<span class="text-base font-normal">/mo</span></p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>• 20 posts + 8 reels</li>
+            <li>• Ad creatives (4/mo)</li>
+            <li>• Landing page</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-flex rounded-full bg-ink text-cream px-5 py-3">Choose Growth</a>
+        </div>
+        <div class="reveal rounded-card border border-black/10 bg-cream p-6 shadow-soft hover:shadow-deep transition">
+          <h3 class="font-display text-xl">Full-Service</h3>
+          <p class="text-stone text-sm mt-1">All-in creative partner</p>
+          <p class="mt-4 text-3xl font-semibold">Custom</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>• Brand, social, web, video</li>
+            <li>• Multiple campaigns</li>
+            <li>• Weekly sprints</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-flex rounded-full border border-ink/15 bg-white px-5 py-3 hover:bg-cream">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Details -->
+        <aside class="space-y-4 order-1 lg:order-none">
+          <a href="mailto:thegraphixstudio.co@gmail.com" class="flex items-start gap-3 rounded-2xl border border-black/10 bg-cream p-4 hover:bg-white transition">
+            <span class="p-2 rounded-full bg-white border border-black/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            </span>
+            <div><p class="font-semibold">Email</p><p class="text-sm text-stone">thegraphixstudio.co@gmail.com</p></div>
+          </a>
+          <a href="https://wa.me/919399089600" target="_blank" rel="noopener" class="flex items-start gap-3 rounded-2xl border border-black/10 bg-cream p-4 hover:bg-white transition">
+            <span class="p-2 rounded-full bg-white border border-black/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.938 13.094L3 21l4.969-1.062A9 9 0 1 0 12 3Z"/></svg>
+            </span>
+            <div><p class="font-semibold">WhatsApp</p><p class="text-sm text-stone">+91 93990 89600</p></div>
+          </a>
+          <div class="rounded-2xl overflow-hidden border border-black/10 bg-cream shadow-soft">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1500&auto=format&fit=crop" alt="Studio" class="w-full aspect-[4/3] object-cover"/>
+          </div>
+        </aside>
+
+        <!-- Form -->
+        <div class="lg:col-span-2 order-2 lg:order-none">
+          <div class="rounded-2xl border border-black/10 bg-cream p-6 sm:p-8 shadow-soft">
+            <h3 class="font-display text-2xl">Project Enquiry</h3>
+            <p class="mt-2 text-stone">Tell us about your brand. We’ll reply within a day.</p>
+            <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="text-xs text-stone" for="name">Name</label><input id="name" type="text" placeholder="Your name" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20"/></div>
+              <div><label class="text-xs text-stone" for="phone">Phone</label><input id="phone" type="tel" placeholder="Your phone" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20"/></div>
+              <div class="md:col-span-2"><label class="text-xs text-stone" for="email2">Email</label><input id="email2" type="email" placeholder="you@example.com" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20"/></div>
+              <div><label class="text-xs text-stone" for="service">Service</label><select id="service" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20"><option>Social Media</option><option>Logo & Identity</option><option>Poster/Graphics</option><option>Video Editing</option><option>Website</option></select></div>
+              <div><label class="text-xs text-stone" for="budget">Budget</label><input id="budget" type="text" placeholder="₹ —" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20"/></div>
+              <div class="md:col-span-2"><label class="text-xs text-stone" for="message">Brief</label><textarea id="message" placeholder="Goals, timeline, reference links…" class="mt-1 w-full rounded-xl border border-black/10 bg-white px-4 py-3 min-h-[140px] focus:outline-none focus:ring-2 focus:ring-black/20"></textarea></div>
+              <div class="md:col-span-2 flex items-center justify-between gap-3"><p class="text-xs text-stone">By submitting, you agree to be contacted by Graphix Studio.</p><button type="submit" class="relative rounded-full bg-ink text-cream px-6 py-3 hover:shadow-deep transition">Send enquiry <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative border-t border-black/10 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div>
+          <a href="#" class="inline-flex items-center gap-3">
+            <img src="companylogo.jpg" alt="Graphix Studio" class="h-10 w-10 rounded-md object-cover border border-black/10"/>
+            <span class="font-display text-xl">graphix</span>
+          </a>
+          <p class="mt-3 text-sm text-stone">We craft visuals & strategies that convert—logo, social, video & web.</p>
+          <div class="mt-4 flex items-center gap-3 text-sm">
+            <a href="#" class="rounded-full border border-black/10 px-3 py-2 hover:bg-white">Instagram</a>
+            <a href="#" class="rounded-full border border-black/10 px-3 py-2 hover:bg-white">Behance</a>
+            <a href="#" class="rounded-full border border-black/10 px-3 py-2 hover:bg-white">LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-semibold">Work</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#work" class="hover:underline">Branding</a></li>
+            <li><a href="#work" class="hover:underline">Social Media</a></li>
+            <li><a href="#work" class="hover:underline">Websites</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Company</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#about" class="hover:underline">About</a></li>
+            <li><a href="#pricing" class="hover:underline">Pricing</a></li>
+            <li><a href="#contact" class="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Newsletter</h4>
+          <form class="mt-3 flex items-center gap-3">
+            <label for="email3" class="sr-only">Email</label>
+            <input id="email3" type="email" placeholder="you@example.com" class="w-full rounded-full border border-black/10 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/20"/>
+            <button class="relative rounded-full bg-ink text-cream px-4 py-3 hover:shadow-deep transition">Join <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone">
+        <p>© <span id="year"></span> Graphix Studio. All rights reserved.</p>
+        <p>Designed by <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" class="underline decoration-black/40 underline-offset-4 hover:text-ink">Talentronaut Technologies</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Talentronaut icon (centered) -->
+  <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" title="Talentronaut"
+     class="fixed bottom-6 right-6 z-[60] h-14 w-14 rounded-full border border-black/10
+            bg-cream/90 backdrop-blur shadow-soft hover:shadow-deep transition
+            grid place-items-center p-2 animate-floaty">
+    <img src="logo.png" alt="Talentronaut" class="w-full h-full object-contain"/>
+    <span class="sr-only">Open Talentronaut website</span>
+  </a>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top"
+          class="fixed bottom-24 right-6 z-40 h-11 w-11 rounded-full border border-black/10 bg-white/90 backdrop-blur shadow-soft hover:shadow-deep transition flex items-center justify-center hidden">↑</button>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{ if(window.scrollY>600) backToTop.classList.remove('hidden'); else backToTop.classList.add('hidden'); });
+    backToTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
